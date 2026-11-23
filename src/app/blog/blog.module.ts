@@ -40,6 +40,10 @@ export class BlogPostHome implements OnInit {
     this.router.navigateByUrl(this.router.url + '/' + link);
   }
 
+  openPlayStation() {
+    this.router.navigateByUrl('/playstation');
+  }
+
   openPluginManager() {
     this.router.navigateByUrl('/pluginmanager');
   }

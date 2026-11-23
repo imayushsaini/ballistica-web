@@ -23,6 +23,10 @@
           <mat-icon>sports_esports</mat-icon>
           <span>Game Clients</span>
         </a>
+        <a routerLink="/playstation" class="quick-pill ps-pill">
+          <mat-icon>sports_esports</mat-icon>
+          <span>PS4 Port (New!)</span>
+        </a>
         <a href="#remote-controller" class="quick-pill">
           <mat-icon>phonelink</mat-icon>
           <span>Remote Controller</span>
@@ -72,6 +76,10 @@
             <a routerLink="/workspaces" class="btn-action-outline">
               <mat-icon>folder_shared</mat-icon>
               <span>Cloud Workspaces Sync</span>
+            </a>
+            <a routerLink="/playstation" class="btn-action-outline ps-highlight-outline">
+              <mat-icon>sports_esports</mat-icon>
+              <span>PS4 Homebrew Port</span>
             </a>
             <a routerLink="/baport" class="btn-action-outline">
               <mat-icon>transform</mat-icon>
@@ -221,6 +229,33 @@
                 title="Download BombSquad on Mac App Store"
               >
                 <img src="assets/img/mac-badge.webp" alt="Download on the Mac App Store" class="badge-img" height="48" />
+              </a>
+            </div>
+          </div>
+
+          <!-- PlayStation 4 Homebrew Card -->
+          <div class="platform-card ps-platform-card">
+            <div class="platform-header">
+              <div class="platform-icon ps-bg">
+                <mat-icon>sports_esports</mat-icon>
+              </div>
+              <div class="platform-info">
+                <h3 class="platform-name">PlayStation 4</h3>
+                <span class="platform-meta">Homebrew Port &bull; FW 13.52 &amp; GoldHEN</span>
+              </div>
+            </div>
+            <p class="platform-desc">
+              Brand new homebrew port running at 60 FPS with native DualShock 4 haptics/rumble and 8-player couch party battles.
+            </p>
+            <div class="platform-actions">
+              <a
+                routerLink="/playstation"
+                class="btn-direct-download ps-btn"
+                title="BombSquad for PlayStation 4"
+              >
+                <mat-icon>sports_esports</mat-icon>
+                <span>PS4 Release &amp; Setup Guide</span>
+                <mat-icon class="btn-icon-end">arrow_forward</mat-icon>
               </a>
             </div>
           </div>

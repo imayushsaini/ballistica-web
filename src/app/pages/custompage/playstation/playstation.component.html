@@ -1,0 +1,656 @@
+<div class="playstation-page">
+  <div class="ps-container">
+
+    <!-- Top Announcement Breadcrumb -->
+    <nav class="ps-breadcrumb" aria-label="Breadcrumb">
+      <a routerLink="/home" class="bc-link"><mat-icon>home</mat-icon> Home</a>
+      <span class="bc-sep">/</span>
+      <a routerLink="/download" class="bc-link">Downloads</a>
+      <span class="bc-sep">/</span>
+      <span class="bc-current">PlayStation 4 Homebrew Port</span>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="ps-hero">
+      <div class="hero-badge-row">
+        <span class="badge-ps-pill release-badge">
+          <mat-icon>new_releases</mat-icon>
+          <span>Brand New Port Release</span>
+        </span>
+        <span class="badge-ps-pill fw-badge">
+          <mat-icon>verified</mat-icon>
+          <span>Tested on PS4 FW 13.52 (GoldHEN)</span>
+        </span>
+        <span class="badge-ps-pill fps-badge">
+          <mat-icon>speed</mat-icon>
+          <span>60 FPS Native</span>
+        </span>
+        <span class="badge-ps-pill rumble-badge">
+          <mat-icon>vibration</mat-icon>
+          <span>DualShock 4 Haptics</span>
+        </span>
+      </div>
+
+      <div class="hero-main-content">
+        <div class="hero-text-block">
+          <div class="ps-console-tag">
+            <span class="ps-icon-symbol">&#9651; &#9675; &#10005; &#9633;</span>
+            <span>PlayStation 4 Homebrew</span>
+          </div>
+          <h1 class="hero-title">BombSquad for PlayStation 4</h1>
+          <p class="hero-subtitle">
+            The explosive 8-player party mayhem game has been officially ported to the PlayStation 4!
+            Built for jailbroken consoles running GoldHEN, featuring rock-solid <strong>60 FPS</strong> performance,
+            vibrant 1080p visuals, and native <strong>DualShock 4 rumble / haptics feedback</strong>.
+          </p>
+
+          <div class="hero-disclaimer-pill">
+            <mat-icon>info</mat-icon>
+            <span>
+              Homebrew release for jailbroken PS4 consoles. Not an official PlayStation Store product.
+            </span>
+          </div>
+
+          <!-- Hero Action CTAs -->
+          <div class="hero-cta-group">
+            <a
+              [href]="githubRepoUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-ps-primary"
+              title="Download BombSquad for PS4 on GitHub"
+            >
+              <mat-icon>download</mat-icon>
+              <div class="btn-text-wrap">
+                <span class="btn-main-label">Download for PS4</span>
+                <span class="btn-sub-label">GitHub Release (bs4ps)</span>
+              </div>
+              <mat-icon class="external-icon">open_in_new</mat-icon>
+            </a>
+
+            <a href="#installation-guide" class="btn-ps-secondary">
+              <mat-icon>build_circle</mat-icon>
+              <span>Setup Guide</span>
+            </a>
+
+            <a href="#video-showcase" class="btn-ps-video">
+              <mat-icon>play_circle</mat-icon>
+              <span>Watch Video</span>
+            </a>
+
+            <a href="#controls-section" class="btn-ps-outline">
+              <mat-icon>sports_esports</mat-icon>
+              <span>Controls</span>
+            </a>
+          </div>
+
+          <!-- Direct Download Mirror Notice -->
+          <p class="hero-download-note">
+            <mat-icon>info_outline</mat-icon>
+            <span>
+              <strong>Download Note:</strong> Direct <code>.pkg</code> file mirror links will be attached to this page shortly.
+              In the meantime, downloads, source code, and release packages are hosted on GitHub repository
+              <a [href]="githubRepoUrl" target="_blank" rel="noopener noreferrer">imayushsaini/bs4ps</a>.
+            </span>
+          </p>
+        </div>
+
+        <!-- Hero Showcase Card -->
+        <div class="hero-showcase-card">
+          <div class="showcase-card-inner">
+            <div class="showcase-glow"></div>
+            <div class="ps-badge-header">
+              <div class="ps-logo-mark">PS4</div>
+              <span class="homebrew-tag">HOMEBREW</span>
+            </div>
+
+            <div class="showcase-thumbnail-wrap">
+              <img
+                src="assets/img/bs-bg-1.webp"
+                alt="BombSquad PS4 Gameplay Preview"
+                class="showcase-img"
+                loading="eager"
+              />
+              <a href="#video-showcase" class="thumbnail-play-overlay" title="Watch PS4 Gameplay Video">
+                <mat-icon>play_arrow</mat-icon>
+              </a>
+              <div class="thumbnail-overlay-badge">
+                <mat-icon>vibration</mat-icon>
+                <span>Haptics Active</span>
+              </div>
+            </div>
+
+            <div class="specs-mini-list">
+              <div class="mini-spec-item">
+                <span class="spec-label">Target Framerate</span>
+                <span class="spec-value text-accent-green">60 FPS Smooth</span>
+              </div>
+              <div class="mini-spec-item">
+                <span class="spec-label">Firmware Support</span>
+                <span class="spec-value">PS4 13.52 &amp; GoldHEN</span>
+              </div>
+              <div class="mini-spec-item">
+                <span class="spec-label">Controller</span>
+                <span class="spec-value">DualShock 4 + Vibration</span>
+              </div>
+              <div class="mini-spec-item">
+                <span class="spec-label">Multiplayer</span>
+                <span class="spec-value">Up to 8 Players Local</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Top In-Page Ad Banner -->
+    <div class="ad-container-wrap">
+      <app-banner></app-banner>
+    </div>
+
+    <!-- Technical Port Specifications -->
+    <section class="ps-section specs-section" id="port-specs">
+      <div class="section-heading-wrap">
+        <div class="section-tag-box">
+          <mat-icon>analytics</mat-icon>
+          <span>Port Specifications</span>
+        </div>
+        <h2 class="section-title">Technical Overview &amp; Hardware Capabilities</h2>
+        <p class="section-desc">
+          Everything you need to know about the BombSquad PlayStation 4 homebrew port implementation and hardware testing.
+        </p>
+      </div>
+
+      <div class="specs-grid">
+        <div class="spec-card" *ngFor="let spec of portSpecs">
+          <div class="spec-card-icon">
+            <mat-icon>{{ spec.icon }}</mat-icon>
+          </div>
+          <div class="spec-card-content">
+            <span class="spec-card-label">{{ spec.label }}</span>
+            <strong class="spec-card-value">{{ spec.value }}</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🎬 Gameplay & Port Demo Video Showcase 🎬 -->
+    <section class="ps-section video-section" id="video-showcase">
+      <div class="section-heading-wrap">
+        <div class="section-tag-box video-tag-box">
+          <mat-icon>play_circle</mat-icon>
+          <span>Port Gameplay Demonstration</span>
+        </div>
+        <h2 class="section-title">Watch BombSquad Running on PlayStation 4</h2>
+        <p class="section-desc">
+          Captured directly from a jailbroken PlayStation 4 on Firmware 13.52 with GoldHEN.
+          See the rock-solid 60 FPS performance, fast loading, fluid animations, and responsive DualShock 4 controls in action!
+        </p>
+      </div>
+
+      <div class="video-container-card">
+        <div class="video-responsive-wrap">
+          <iframe
+            [src]="safeVideoUrl"
+            title="BombSquad PS4 Port Gameplay Demonstration"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <div class="video-footer-bar">
+          <div class="video-info-block">
+            <span class="video-pill-badge">
+              <mat-icon>videocam</mat-icon>
+              <span>PS4 FW 13.52 • GoldHEN • 60 FPS</span>
+            </span>
+            <span class="video-caption-text">
+              BombSquad PS4 Homebrew Gameplay Demonstration &amp; Setup Overview
+            </span>
+          </div>
+
+          <a
+            [href]="youtubeWatchUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-youtube-watch"
+            title="Watch full video on YouTube"
+          >
+            <mat-icon>smart_display</mat-icon>
+            <span>Watch on YouTube</span>
+            <mat-icon class="yt-arrow">open_in_new</mat-icon>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⚠️ CRITICAL PREREQUISITE SYSTEM FILES SECTION ⚠️ -->
+    <section class="ps-section prerequisite-section" id="prerequisites">
+      <div class="prereq-alert-card">
+        <div class="alert-icon-wrap">
+          <mat-icon>warning</mat-icon>
+        </div>
+        <div class="alert-text-content">
+          <div class="alert-badge">IMPORTANT PREREQUISITE</div>
+          <h2 class="alert-title">Required Devkit System Libraries (SPRX)</h2>
+          <p class="alert-desc">
+            Like other OpenGL ES / Piglet-based PlayStation 4 homebrew ports (such as Sonic, Super Mario 64, or emulator frontends),
+            BombSquad relies on the Sony devkit GLES runtime and shader compiler libraries to execute hardware graphics.
+            Because retail PS4 firmwares do not expose these modules, <strong>you must place the two 4.74 Devkit system files on your console</strong>
+            before launching the game. Without them, the game will crash on boot (error <code>CE-34878-0</code> or black screen).
+          </p>
+
+          <!-- Destination Path Copy Box -->
+          <div class="target-path-box">
+            <div class="path-header">
+              <span class="path-label">Destination Directory on PS4 HDD:</span>
+              <button
+                type="button"
+                class="btn-copy-path"
+                (click)="copyToClipboard(targetSprxPath, 'targetPath')"
+                title="Copy Path"
+              >
+                <mat-icon>{{ copiedKey === 'targetPath' ? 'check' : 'content_copy' }}</mat-icon>
+                <span>{{ copiedKey === 'targetPath' ? 'Copied!' : 'Copy Path' }}</span>
+              </button>
+            </div>
+            <code class="path-code">{{ targetSprxPath }}/</code>
+            <p class="path-help-note">
+              (If the <code>common</code> or <code>lib</code> folders do not exist under <code>/data/self/</code>, create them manually via FTP).
+            </p>
+          </div>
+
+          <!-- Two Files List -->
+          <div class="files-needed-grid">
+            <div class="file-card" *ngFor="let file of prerequisiteFiles">
+              <div class="file-card-header">
+                <mat-icon class="file-icon">description</mat-icon>
+                <div class="file-title-wrap">
+                  <h3 class="file-name">{{ file.name }}</h3>
+                  <span class="file-source">Source: {{ file.source }}</span>
+                </div>
+                <button
+                  type="button"
+                  class="btn-mini-copy"
+                  (click)="copyToClipboard(file.name, file.name)"
+                  title="Copy filename"
+                >
+                  <mat-icon>{{ copiedKey === file.name ? 'check' : 'content_copy' }}</mat-icon>
+                </button>
+              </div>
+              <p class="file-description">{{ file.description }}</p>
+              <div class="file-dest">
+                <span class="dest-label">Install Location:</span>
+                <code>{{ file.destination }}</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Installation Guide Section -->
+    <section class="ps-section installation-section" id="installation-guide">
+      <div class="section-heading-wrap">
+        <div class="section-tag-box">
+          <mat-icon>menu_book</mat-icon>
+          <span>Step-by-Step Setup</span>
+        </div>
+        <h2 class="section-title">How to Install BombSquad on Your PS4</h2>
+        <p class="section-desc">
+          Follow these clear instructions to configure system prerequisites and install the package on your jailbroken console.
+        </p>
+      </div>
+
+      <!-- Installation Steps Timeline -->
+      <div class="installation-steps-timeline">
+
+        <!-- Step 1 -->
+        <div class="step-timeline-item">
+          <div class="step-marker">
+            <span class="step-num">1</span>
+          </div>
+          <div class="step-card-box">
+            <div class="step-card-header">
+              <mat-icon class="step-icon">wifi</mat-icon>
+              <div>
+                <span class="step-sub">Prerequisites &amp; File Transfer</span>
+                <h3 class="step-heading">Upload Devkit SPRX Files via FTP</h3>
+              </div>
+            </div>
+            <p class="step-body-text">
+              Turn on your PlayStation 4 and activate <strong>GoldHEN</strong>. Ensure the GoldHEN built-in FTP server is enabled
+              (usually on port <code>2121</code> or <code>1337</code>).
+            </p>
+            <ol class="step-instructions-list">
+              <li>Open an FTP client on your PC (such as FileZilla, WinSCP, or Cyberduck).</li>
+              <li>Connect to your PS4's local IP address (find this in PS4 Settings &rarr; Network &rarr; View Connection Status).</li>
+              <li>
+                Navigate to <code>/data/self/</code> on the PS4. If the <code>common</code> and <code>lib</code> subdirectories do not exist,
+                right-click and create directory:
+                <div class="inline-code-box">
+                  <code>/data/self/common/lib/</code>
+                  <button
+                    type="button"
+                    class="btn-text-copy"
+                    (click)="copyToClipboard(targetSprxPath, 'stepPath')"
+                  >
+                    <mat-icon>{{ copiedKey === 'stepPath' ? 'check' : 'content_copy' }}</mat-icon>
+                  </button>
+                </div>
+              </li>
+              <li>
+                Upload both <code>libScePigletv2VSH.sprx</code> and <code>libSceShaccVSH.sprx</code> (extracted from 4.74 Devkit) into
+                that folder.
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-timeline-item">
+          <div class="step-marker">
+            <span class="step-num">2</span>
+          </div>
+          <div class="step-card-box">
+            <div class="step-card-header">
+              <mat-icon class="step-icon">inventory_2</mat-icon>
+              <div>
+                <span class="step-sub">Package Transfer</span>
+                <h3 class="step-heading">Obtain the BombSquad PS4 PKG</h3>
+              </div>
+            </div>
+            <p class="step-body-text">
+              Download the BombSquad homebrew package (<code>BombSquad.pkg</code> / <code>bs4ps.pkg</code>) from the
+              <a [href]="githubRepoUrl" target="_blank" rel="noopener noreferrer">official GitHub repository releases</a>.
+            </p>
+
+            <!-- Install Methods Tabs -->
+            <div class="method-selector">
+              <button
+                type="button"
+                class="method-btn"
+                [class.active]="activeInstallTab === 'usb'"
+                (click)="activeInstallTab = 'usb'"
+              >
+                <mat-icon>usb</mat-icon>
+                <span>Method A: USB Drive (Recommended)</span>
+              </button>
+              <button
+                type="button"
+                class="method-btn"
+                [class.active]="activeInstallTab === 'ftp'"
+                (click)="activeInstallTab = 'ftp'"
+              >
+                <mat-icon>cable</mat-icon>
+                <span>Method B: FTP to Internal HDD</span>
+              </button>
+            </div>
+
+            <!-- Tab Content: USB -->
+            <div class="method-content" *ngIf="activeInstallTab === 'usb'">
+              <p>Format a USB flash drive or external drive to <strong>exFAT</strong> or <strong>FAT32</strong> (exFAT is recommended for high transfer speed).</p>
+              <ul class="method-bullets">
+                <li>Copy <code>BombSquad.pkg</code> directly to the <strong>root directory</strong> of the USB drive (e.g., <code>E:\BombSquad.pkg</code>).</li>
+                <li>Safely eject the USB drive from your PC and insert it into any USB port on your PS4.</li>
+              </ul>
+            </div>
+
+            <!-- Tab Content: FTP -->
+            <div class="method-content" *ngIf="activeInstallTab === 'ftp'">
+              <p>You can also send the <code>.pkg</code> directly over your home network without plugging in a USB drive:</p>
+              <ul class="method-bullets">
+                <li>Connect via FTP to your PS4 and browse to <code>/data/pkg/</code>.</li>
+                <li>Transfer <code>BombSquad.pkg</code> into the <code>/data/pkg/</code> directory.</li>
+                <li>Alternatively, use the <em>Remote PKG Installer</em> PC application to send the package directly to your console.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-timeline-item">
+          <div class="step-marker">
+            <span class="step-num">3</span>
+          </div>
+          <div class="step-card-box">
+            <div class="step-card-header">
+              <mat-icon class="step-icon">install_mobile</mat-icon>
+              <div>
+                <span class="step-sub">Console Installation</span>
+                <h3 class="step-heading">Install Package via GoldHEN</h3>
+              </div>
+            </div>
+            <p class="step-body-text">
+              Now on your PS4 console:
+            </p>
+            <ol class="step-instructions-list">
+              <li>Open <strong>Settings</strong> from the PS4 top menu.</li>
+              <li>Select <strong>GoldHEN</strong> &rarr; <strong>Package Installer</strong>.</li>
+              <li>Locate <strong>BombSquad</strong> in the package list and press <strong>&cross; (Cross)</strong> to install.</li>
+              <li>Wait for the notification popup confirming <em>"BombSquad has been installed"</em>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-timeline-item">
+          <div class="step-marker">
+            <span class="step-num">4</span>
+          </div>
+          <div class="step-card-box">
+            <div class="step-card-header">
+              <mat-icon class="step-icon">sports_esports</mat-icon>
+              <div>
+                <span class="step-sub">Ready to Play</span>
+                <h3 class="step-heading">Launch &amp; Enjoy 60 FPS Couch Mayhem!</h3>
+              </div>
+            </div>
+            <p class="step-body-text">
+              Navigate to the PS4 Home Screen / Dashboard, select the <strong>BombSquad</strong> game tile, and press Cross to boot.
+              You will immediately experience fluid 60 FPS graphics, responsive gameplay, and native DualShock 4 haptic vibration feedback.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DualShock 4 Controller Layout Section -->
+    <section class="ps-section controls-section" id="controls-section">
+      <div class="section-heading-wrap">
+        <div class="section-tag-box">
+          <mat-icon>gamepad</mat-icon>
+          <span>DualShock 4 Controls</span>
+        </div>
+        <h2 class="section-title">PlayStation 4 Controller Mapping &amp; Haptics</h2>
+        <p class="section-desc">
+          Designed specifically for the DualShock 4 wireless controller with integrated vibration feedback.
+        </p>
+      </div>
+
+      <div class="controls-layout-card">
+        <div class="controller-showcase-bar">
+          <div class="feature-tag">
+            <mat-icon>vibration</mat-icon>
+            <span>DualShock 4 Rumble Motors Active</span>
+          </div>
+          <div class="feature-tag">
+            <mat-icon>group</mat-icon>
+            <span>Connect up to 8 Controllers</span>
+          </div>
+          <div class="feature-tag">
+            <mat-icon>tune</mat-icon>
+            <span>Customizable in In-Game Settings</span>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-key-card">
+            <div class="control-button cross-btn">&cross;</div>
+            <div class="control-info">
+              <span class="control-name">Cross (X)</span>
+              <span class="control-action">Jump / Select Menu</span>
+            </div>
+          </div>
+
+          <div class="control-key-card">
+            <div class="control-button square-btn">&#9633;</div>
+            <div class="control-info">
+              <span class="control-name">Square</span>
+              <span class="control-action">Punch / Attack Opponents</span>
+            </div>
+          </div>
+
+          <div class="control-key-card">
+            <div class="control-button circle-btn">&#9675;</div>
+            <div class="control-info">
+              <span class="control-name">Circle</span>
+              <span class="control-action">Throw Bomb / Ignited Weapon</span>
+            </div>
+          </div>
+
+          <div class="control-key-card">
+            <div class="control-button triangle-btn">&#9651;</div>
+            <div class="control-info">
+              <span class="control-name">Triangle</span>
+              <span class="control-action">Pick Up Item / Throw Player</span>
+            </div>
+          </div>
+
+          <div class="control-key-card">
+            <div class="control-button shoulder-btn">L2 / R2</div>
+            <div class="control-info">
+              <span class="control-name">Triggers (L2 / R2)</span>
+              <span class="control-action">Run / Sprint Modifier</span>
+            </div>
+          </div>
+
+          <div class="control-key-card">
+            <div class="control-button shoulder-btn">L1 / R1</div>
+            <div class="control-info">
+              <span class="control-name">Bumpers (L1 / R1)</span>
+              <span class="control-action">Quick Bomb / Run</span>
+            </div>
+          </div>
+
+          <div class="control-key-card">
+            <div class="control-button stick-btn">L-Stick / D-Pad</div>
+            <div class="control-info">
+              <span class="control-name">Left Stick / D-Pad</span>
+              <span class="control-action">Character Movement &amp; Aim</span>
+            </div>
+          </div>
+
+          <div class="control-key-card">
+            <div class="control-button option-btn">OPTIONS</div>
+            <div class="control-info">
+              <span class="control-name">Options Button</span>
+              <span class="control-action">Pause Game / Options Menu</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="haptics-highlight-box">
+          <mat-icon class="haptics-icon">vibration</mat-icon>
+          <div class="haptics-text">
+            <strong>Engineered for DualShock 4 Haptic Immersion:</strong>
+            <p>
+              When an explosion detonates nearby, a punch lands on an opponent, or you are launched across the arena by a TNT crate,
+              the DualShock 4 vibration motors trigger realistic low and high-frequency rumble patterns for maximum party intensity.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Troubleshooting Accordion -->
+    <section class="ps-section faq-section" id="faq-troubleshooting">
+      <div class="section-heading-wrap">
+        <div class="section-tag-box">
+          <mat-icon>help_outline</mat-icon>
+          <span>Troubleshooting &amp; FAQ</span>
+        </div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-desc">
+          Common questions, troubleshooting steps, and installation verification tips.
+        </p>
+      </div>
+
+      <div class="faq-accordion-list">
+        <div
+          class="faq-item-card"
+          *ngFor="let item of faqs"
+          [class.expanded]="item.open"
+        >
+          <button
+            type="button"
+            class="faq-question-btn"
+            (click)="toggleFaq(item)"
+            [attr.aria-expanded]="item.open"
+          >
+            <span class="faq-question-text">{{ item.question }}</span>
+            <mat-icon class="faq-arrow-icon">{{ item.open ? 'expand_less' : 'expand_more' }}</mat-icon>
+          </button>
+          <div class="faq-answer-wrap" *ngIf="item.open">
+            <p class="faq-answer-text">{{ item.answer }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Download Call to Action -->
+    <section class="ps-cta-banner">
+      <div class="cta-glow"></div>
+      <div class="cta-content">
+        <div class="cta-badge">
+          <mat-icon>sports_esports</mat-icon>
+          <span>Open Source Homebrew Project</span>
+        </div>
+        <h2 class="cta-heading">Ready to Explode into Battle on PS4?</h2>
+        <p class="cta-desc">
+          Visit the GitHub repository for the latest source code, releases, bug reports, and discussion.
+          Join our Discord community with over 6,000 players!
+        </p>
+        <div class="cta-button-row">
+          <a
+            [href]="githubRepoUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-cta-github"
+          >
+            <mat-icon>code</mat-icon>
+            <span>View on GitHub (imayushsaini/bs4ps)</span>
+            <mat-icon class="cta-arrow">arrow_forward</mat-icon>
+          </a>
+          <a
+            routerLink="/mods"
+            class="btn-cta-mods"
+          >
+            <mat-icon>extension</mat-icon>
+            <span>Explore Community Mods</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Legal & Homebrew Disclaimer -->
+    <footer class="ps-disclaimer-footer">
+      <div class="disclaimer-header">
+        <mat-icon>gavel</mat-icon>
+        <strong>Legal &amp; Homebrew Disclaimer</strong>
+      </div>
+      <p>
+        BombSquad is created and copyrighted by <strong>Eric Froemling</strong>.
+        The PlayStation 4 port (<code>bs4ps</code>) is an unofficial community homebrew project developed by
+        <a href="https://github.com/imayushsaini" target="_blank" rel="noopener noreferrer">Ayush Saini</a>.
+        This project is not endorsed by, sponsored by, or affiliated with Sony Interactive Entertainment, PlayStation,
+        or any of their subsidiaries. This software is provided for personal, non-commercial homebrew research and entertainment
+        on legally owned, modified hardware. No copyrighted proprietary Sony Devkit software or firmware binaries are distributed on this site.
+      </p>
+    </footer>
+
+  </div>
+</div>

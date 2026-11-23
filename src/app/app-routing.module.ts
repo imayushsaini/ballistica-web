@@ -183,6 +183,29 @@ const routes: Routes = [
       ogUrl: 'https://bombsquad-community.web.app/workspaces',
     },
   },
+  {
+    path: 'playstation',
+    loadChildren: () =>
+      import('./pages/custompage/playstation/playstation.component').then(
+        (m) => m.PlayStationModule,
+      ),
+    data: {
+      title: 'BombSquad PlayStation 4 Homebrew Port (PS4) — Download & Setup Guide | BCS',
+      description:
+        'Download BombSquad for jailbroken PlayStation 4 running GoldHEN. 60 FPS native gameplay with DualShock 4 haptic vibration. Includes step-by-step devkit SPRX and PKG installation guide.',
+      ogUrl: 'https://bombsquad-community.web.app/playstation',
+    },
+  },
+  {
+    path: 'bs4ps',
+    redirectTo: 'playstation',
+    pathMatch: 'full',
+  },
+  {
+    path: 'ps4',
+    redirectTo: 'playstation',
+    pathMatch: 'full',
+  },
   { path: '**', redirectTo: 'home' },
 ];
 

@@ -21,6 +21,8 @@ const BASE_ROUTES = [
   '/free-server',
   '/support',
   '/baport',
+  '/playstation',
+  '/bs4ps',
 ];
 
 const MODS_API_URL = 'https://mods.69420555.xyz/mods?size=20';
