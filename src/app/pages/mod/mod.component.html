@@ -42,13 +42,25 @@
         </div>
 
         <div class="mod-meta-badges">
+          <div class="meta-badge badge-plugman" *ngIf="mod[0].source === 'plugman'">
+            <mat-icon class="meta-icon">hub</mat-icon>
+            <span>Plugman</span>
+          </div>
+          <div class="meta-badge badge-category" *ngIf="mod[0].category">
+            <mat-icon class="meta-icon">category</mat-icon>
+            <span>{{ mod[0].category }}</span>
+          </div>
+          <div class="meta-badge" *ngIf="mod[0].latestVersion">
+            <mat-icon class="meta-icon">sell</mat-icon>
+            <span>v{{ mod[0].latestVersion }}<ng-container *ngIf="mod[0].apiVersion"> · API {{ mod[0].apiVersion }}</ng-container></span>
+          </div>
           <div class="meta-badge" *ngIf="mod[0].uploaderUsername">
             <mat-icon class="meta-icon">person</mat-icon>
             <span>{{ mod[0].uploaderUsername }}</span>
           </div>
-          <div class="meta-badge" *ngIf="mod[0].uploadedOn">
+          <div class="meta-badge" *ngIf="mod[0].displayDate || mod[0].uploadedOn">
             <mat-icon class="meta-icon">calendar_today</mat-icon>
-            <span>{{ mod[0].uploadedOn }}</span>
+            <span>{{ mod[0].displayDate || mod[0].uploadedOn }}</span>
           </div>
           <div class="meta-badge" *ngIf="scripts?.length">
             <mat-icon class="meta-icon">code</mat-icon>
@@ -64,11 +76,22 @@
         <div class="panel-icon-wrap">
           <mat-icon>cloud_download</mat-icon>
         </div>
-        <div>
+        <div class="panel-header-text">
           <h2 class="panel-title">Install or Download Mod</h2>
           <p class="panel-subtitle">
             Click any script below to install it directly to your Ballistica cloud workspace or download the file.
           </p>
+        </div>
+        <div class="version-picker-wrap" *ngIf="mod[0].versions && mod[0].versions.length > 1">
+          <mat-form-field appearance="outline" class="version-select-field">
+            <mat-label>Version</mat-label>
+            <mat-select [value]="selectedVersion" (selectionChange)="onVersionChange($event.value)">
+              <mat-option *ngFor="let ver of mod[0].versions; let idx = index" [value]="ver">
+                v{{ ver.version }}{{ idx === 0 ? ' (Latest)' : '' }}
+                <ng-container *ngIf="ver.apiVersion"> · API {{ ver.apiVersion }}</ng-container>
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
         </div>
       </div>
 
@@ -83,11 +106,46 @@
             <div class="script-info">
               <span class="script-filename">{{ file.fileName }}</span>
               <span class="script-ext-badge">{{ file.fileName.split('.').pop() }}</span>
+              <span class="script-ver-badge" *ngIf="file.version">
+                v{{ file.version }}<ng-container *ngIf="file.apiVersion"> · API {{ file.apiVersion }}</ng-container>
+              </span>
             </div>
           </div>
           <button class="script-action-btn" type="button">
             <mat-icon>download_for_offline</mat-icon>
             <span>Install / Download</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Version History Card (for Plugman mods with multiple versions) -->
+    <div class="versions-card" *ngIf="mod[0].versions && mod[0].versions.length > 1">
+      <h2 class="section-title">
+        <mat-icon class="section-icon">history</mat-icon>
+        <span>Available Versions ({{ mod[0].versions.length }})</span>
+      </h2>
+      <div class="versions-list">
+        <div
+          class="version-row"
+          *ngFor="let ver of mod[0].versions; let idx = index"
+          [class.active-version]="selectedVersion?.version === ver.version"
+        >
+          <div class="version-main">
+            <span class="version-tag">v{{ ver.version }}</span>
+            <span class="version-latest-pill" *ngIf="idx === 0">Latest</span>
+            <span class="version-api-pill" *ngIf="ver.apiVersion">API {{ ver.apiVersion }}</span>
+            <span class="version-date" *ngIf="ver.displayDate || ver.releasedOn">
+              {{ ver.displayDate || ver.releasedOn }}
+            </span>
+          </div>
+          <button
+            type="button"
+            class="version-download-btn"
+            (click)="installSpecificVersion(ver)"
+          >
+            <mat-icon>download</mat-icon>
+            <span>Get v{{ ver.version }}</span>
           </button>
         </div>
       </div>
@@ -103,6 +161,16 @@
         <p class="description-text">
           {{ mod[0].description || 'No description provided for this mod.' }}
         </p>
+        <div class="external-links-row" *ngIf="mod[0].githubUrl || mod[0].externalUrl">
+          <a *ngIf="mod[0].githubUrl" [href]="mod[0].githubUrl" target="_blank" rel="noopener noreferrer" class="ext-link-btn">
+            <mat-icon>code</mat-icon>
+            <span>View Source on GitHub</span>
+          </a>
+          <a *ngIf="mod[0].externalUrl" [href]="mod[0].externalUrl" target="_blank" rel="noopener noreferrer" class="ext-link-btn">
+            <mat-icon>open_in_new</mat-icon>
+            <span>Author Website</span>
+          </a>
+        </div>
       </div>
     </div>
 

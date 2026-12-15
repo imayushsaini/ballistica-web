@@ -1,4 +1,4 @@
-import { Component, Injectable, NgModule, OnInit } from '@angular/core';
+import { Component, Injectable, NgModule, OnDestroy, OnInit } from '@angular/core';
 import { MatPaginatorIntl, PageEvent } from '@angular/material/paginator';
 import { ActivatedRoute, Router, RouterModule, Routes } from '@angular/router';
 
@@ -6,9 +6,20 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
-import { Subject } from 'rxjs';
-import { ModsService } from 'src/app/services/mods.service';
+import { Subject, merge, of } from 'rxjs';
+import {
+  catchError,
+  debounceTime,
+  switchMap,
+  takeUntil,
+} from 'rxjs/operators';
+import {
+  ModCategoryFilter,
+  ModsQueryResult,
+  ModsService,
+} from 'src/app/services/mods.service';
 import { SEOServiceService } from 'src/app/services/seoservice.service';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -16,6 +27,7 @@ import { MatInputModule } from '@angular/material/input';
 import { WorkspaceService } from 'src/app/services/workspace.service';
 import { Banner } from 'src/app/models/model';
 import { BannerModule } from 'src/app/shared/banner/banner.component';
+
 @Injectable()
 export class MyCustomPaginatorIntl implements MatPaginatorIntl {
   changes = new Subject<void>();
@@ -41,15 +53,28 @@ export class MyCustomPaginatorIntl implements MatPaginatorIntl {
   templateUrl: './mods.component.html',
   styleUrls: ['./mods.component.scss'],
 })
-export class ModsComponent implements OnInit {
+export class ModsComponent implements OnInit, OnDestroy {
   value = '';
   totalRows = 0;
   pageSize = 12;
   currentPage = 0;
   pageSizeOptions: number[] = [12, 24, 48, 96];
-  mods: any;
+  mods: any[] = [];
   isLoading: boolean = true;
+  includePlugman: boolean = true;
+  selectedCategory: ModCategoryFilter = 'all';
+  categoryCounts = {
+    all: 0,
+    maps: 0,
+    minigames: 0,
+    utilities: 0,
+  };
   banner: Banner;
+
+  private searchTrigger$ = new Subject<void>();
+  private immediateTrigger$ = new Subject<void>();
+  private destroy$ = new Subject<void>();
+
   constructor(
     private modsService: ModsService,
     private router: Router,
@@ -68,22 +93,69 @@ export class ModsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    const key = this.route.snapshot.queryParamMap.get('q');
-    const page = this.route.snapshot.queryParamMap.get('page');
-    const page_size = this.route.snapshot.queryParamMap.get('size');
+    const qp = this.route.snapshot.queryParamMap;
+    const key = qp.get('q');
+    const page = qp.get('page');
+    const page_size = qp.get('size');
+    const plugman = qp.get('plugman');
+    const category = qp.get('category') as ModCategoryFilter | null;
+
     this.value = key ? key : '';
     this.pageSize = Number(page_size) ? Number(page_size) : 12;
+    this.includePlugman = plugman !== 'false' && plugman !== '0';
+
+    if (
+      this.includePlugman &&
+      (category === 'maps' || category === 'minigames' || category === 'utilities')
+    ) {
+      this.selectedCategory = category;
+    } else {
+      this.selectedCategory = 'all';
+    }
 
     if (page !== null && page !== undefined && !isNaN(Number(page))) {
       this.currentPage = Number(page);
-    } else if (this.value) {
+    } else if (this.value || this.includePlugman) {
       this.currentPage = 0;
     } else {
       // Fresh landing on /mods: pick a random start page between 0, 1, 2, 3
       this.currentPage = typeof window !== 'undefined' ? Math.floor(Math.random() * 4) : 0;
     }
 
-    this.loadData();
+    merge(
+      this.searchTrigger$.pipe(debounceTime(300)),
+      this.immediateTrigger$,
+    )
+      .pipe(
+        switchMap(() => {
+          this.isLoading = true;
+          return this.modsService
+            .queryMods({
+              size: this.pageSize,
+              page: this.currentPage,
+              key: this.value,
+              includePlugman: this.includePlugman,
+              category: this.selectedCategory,
+            })
+            .pipe(
+              catchError((err) => {
+                console.error('Error fetching mods:', err);
+                return of<ModsQueryResult>({ mods: [], total: 0 });
+              }),
+            );
+        }),
+        takeUntil(this.destroy$),
+      )
+      .subscribe((result) => {
+        this.isLoading = false;
+        this.mods = result.mods || [];
+        this.totalRows = result.total || 0;
+        if (result.categoryCounts) {
+          this.categoryCounts = result.categoryCounts;
+        }
+      });
+
+    this.immediateTrigger$.next();
 
     var rt = this.getChild(this.activatedRoute);
 
@@ -95,6 +167,11 @@ export class ModsComponent implements OnInit {
     });
   }
 
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
   getChild(activatedRoute: ActivatedRoute): any {
     if (activatedRoute.firstChild) {
       return this.getChild(activatedRoute.firstChild);
@@ -103,84 +180,78 @@ export class ModsComponent implements OnInit {
     }
   }
 
-  loadData() {
-    this.isLoading = true;
-    this.modsService
-      .getMods(this.pageSize, this.currentPage, this.value)
-      .subscribe({
-        next: (data: any) => {
-          this.isLoading = false;
-
-          // Support both paginated object ({ mods, total, ... }) and legacy raw array ([...])
-          if (Array.isArray(data)) {
-            this.mods = data;
-            if (this.mods.length === this.pageSize) {
-              this.totalRows = (this.currentPage + 2) * this.pageSize;
-            } else {
-              this.totalRows = this.currentPage * this.pageSize + this.mods.length;
-            }
-          } else if (data && Array.isArray(data.mods)) {
-            this.mods = data.mods;
-            this.totalRows =
-              typeof data.total === 'number'
-                ? data.total
-                : data.pagination?.total || this.mods.length;
-          } else {
-            this.mods = [];
-            this.totalRows = 0;
-          }
-
-          for (var mod of this.mods) {
-            var title = '';
-            if (mod.attachments && mod.attachments.length > 0) {
-              for (var attach of mod.attachments) {
-                if (
-                  attach.fileName.endsWith('.py') ||
-                  attach.fileName.endsWith('.zip') ||
-                  attach.fileName.endsWith('.rar')
-                ) {
-                  title = attach.fileName;
-                  break;
-                }
-              }
-              if (!title) title = mod.attachments[0].fileName;
-            }
-            mod.title = title || 'Community Mod';
-          }
-        },
-        error: (err) => {
-          console.error('Error fetching mods:', err);
-          this.isLoading = false;
-        },
-      });
-  }
-
   pageChanged(event: PageEvent) {
     this.pageSize = event.pageSize;
     this.currentPage = event.pageIndex;
-    this.loadData();
+    this.syncQueryParams();
+    this.immediateTrigger$.next();
   }
 
   openModPage(mod: any) {
     this.router.navigate(['/mods/' + mod.messageId], {
-      queryParams: {
-        q: this.value,
-        page: this.currentPage,
-        size: this.pageSize,
-      },
+      queryParams: this.buildQueryParams(true),
       state: { mod },
     });
   }
 
-  valueChange(event: any) {
+  valueChange(_event: any) {
     this.currentPage = 0;
-    this.loadData();
+    this.syncQueryParams();
+    this.searchTrigger$.next();
   }
 
   resetSearch() {
     this.value = '';
     this.currentPage = 0;
-    this.loadData();
+    this.syncQueryParams();
+    this.immediateTrigger$.next();
+  }
+
+  onPlugmanToggle(checked: boolean) {
+    this.includePlugman = checked;
+    if (!checked) {
+      this.selectedCategory = 'all';
+    }
+    this.currentPage = 0;
+    this.syncQueryParams();
+    this.immediateTrigger$.next();
+  }
+
+  selectCategory(category: ModCategoryFilter) {
+    if (this.selectedCategory === category) return;
+    this.selectedCategory = category;
+    this.currentPage = 0;
+    this.syncQueryParams();
+    this.immediateTrigger$.next();
+  }
+
+  trackByModId(_index: number, mod: any): string {
+    return mod?.messageId || String(_index);
+  }
+
+  private buildQueryParams(includePageAndSize: boolean): Record<string, any> {
+    const params: Record<string, any> = {};
+    if (this.value) params['q'] = this.value;
+    if (includePageAndSize || this.currentPage > 0) {
+      params['page'] = this.currentPage;
+    }
+    if (includePageAndSize || this.pageSize !== 12) {
+      params['size'] = this.pageSize;
+    }
+    if (!this.includePlugman) {
+      params['plugman'] = 'false';
+    } else if (this.selectedCategory !== 'all') {
+      params['category'] = this.selectedCategory;
+    }
+    return params;
+  }
+
+  private syncQueryParams() {
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: this.buildQueryParams(false),
+      replaceUrl: true,
+    });
   }
 }
 
@@ -195,6 +266,7 @@ const routes: Routes = [{ path: '', component: ModsComponent }];
     MatPaginatorModule,
     MatProgressSpinnerModule,
     MatIconModule,
+    MatCheckboxModule,
     BannerModule,
     FormsModule,
   ],

@@ -2,7 +2,7 @@ import { Component, Inject, NgModule, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule, Routes } from '@angular/router';
 
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { ModsService } from 'src/app/services/mods.service';
+import { ModsService, PlugmanVersionInfo } from 'src/app/services/mods.service';
 import { SEOServiceService } from 'src/app/services/seoservice.service';
 import { TokenStorageService } from 'src/app/services/token-storage.service';
 import { WorkspaceService } from 'src/app/services/workspace.service';
@@ -28,6 +28,8 @@ import { takeUntil } from 'rxjs/operators';
 interface file {
   fileName: string;
   fileId: string;
+  version?: string;
+  apiVersion?: number;
 }
 @Component({
   selector: 'app-mod',
@@ -44,6 +46,7 @@ export class ModComponent implements OnInit, OnDestroy {
   images: file[] = [];
   imageUrls: SafeUrl[] = [];
   videoUrls: SafeUrl[] = [];
+  selectedVersion: PlugmanVersionInfo | null = null;
   private createdObjectUrls: string[] = [];
   private destroy$ = new Subject<void>();
 
@@ -95,12 +98,21 @@ export class ModComponent implements OnInit, OnDestroy {
   }
 
   return() {
-    const key = this.activatedRoute.snapshot.queryParamMap.get('q');
-    const page = this.activatedRoute.snapshot.queryParamMap.get('page');
-    const page_size = this.activatedRoute.snapshot.queryParamMap.get('size');
-    this.router.navigate(['/mods'], {
-      queryParams: { q: key, page: page, size: page_size },
-    });
+    const qp = this.activatedRoute.snapshot.queryParamMap;
+    const key = qp.get('q');
+    const page = qp.get('page');
+    const page_size = qp.get('size');
+    const plugman = qp.get('plugman');
+    const category = qp.get('category');
+
+    const queryParams: Record<string, any> = {};
+    if (key) queryParams['q'] = key;
+    if (page !== null) queryParams['page'] = page;
+    if (page_size !== null) queryParams['size'] = page_size;
+    if (plugman) queryParams['plugman'] = plugman;
+    if (category) queryParams['category'] = category;
+
+    this.router.navigate(['/mods'], { queryParams });
   }
 
   populateModData(modItem: any) {
@@ -133,6 +145,14 @@ export class ModComponent implements OnInit, OnDestroy {
     }
 
     this.mod[0].title = title;
+    this.selectedVersion = null;
+    if (Array.isArray(modItem.versions) && modItem.versions.length > 0) {
+      const requestedVer = this.activatedRoute.snapshot.queryParamMap.get('version');
+      const initialVer =
+        (requestedVer && modItem.versions.find((v: PlugmanVersionInfo) => v.version === requestedVer)) ||
+        modItem.versions[0];
+      this.onVersionChange(initialVer);
+    }
     this.updateMeta(this.mod[0]);
 
     for (var image of this.images) {
@@ -163,16 +183,16 @@ export class ModComponent implements OnInit, OnDestroy {
   }
 
   loadData(modId: any) {
+    if (!modId) return;
     this.isLoading = true;
     this.modsService
-      .getMods(1, 0, modId)
+      .getModById(modId)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (data: any) => {
+        next: (modItem: any) => {
           this.isLoading = false;
-          const rawMods = Array.isArray(data) ? data : data?.mods || [];
-          if (!rawMods || rawMods.length === 0) return;
-          this.populateModData(rawMods[0]);
+          if (!modItem) return;
+          this.populateModData(modItem);
         },
         error: (err) => {
           console.error('Error loading mod data:', err);
@@ -209,7 +229,10 @@ export class ModComponent implements OnInit, OnDestroy {
 
     rt.data.subscribe((data: any) => {
       this._seoService.updateTitle(meta.title);
-      this._seoService.updateOgUrl('https://bombsquad-community.web.app/');
+      const canonical = meta?.messageId
+        ? `https://bombsquad-community.web.app/mods/${meta.messageId}`
+        : 'https://bombsquad-community.web.app/mods';
+      this._seoService.updateOgUrl(canonical);
       //Updating Description tag dynamically with title
       this._seoService.updateDescription(meta.description);
     });
@@ -221,6 +244,28 @@ export class ModComponent implements OnInit, OnDestroy {
     } else {
       return activatedRoute;
     }
+  }
+
+  onVersionChange(ver: PlugmanVersionInfo) {
+    this.selectedVersion = ver;
+    if (this.scripts.length > 0 && ver) {
+      this.scripts[0] = {
+        ...this.scripts[0],
+        fileId: ver.rawUrl,
+        version: ver.version,
+        apiVersion: ver.apiVersion,
+      };
+    }
+  }
+
+  installSpecificVersion(ver: PlugmanVersionInfo) {
+    const fileName = this.scripts[0]?.fileName || this.mod?.[0]?.title || 'plugin.py';
+    this.openVerticallyCentered({
+      fileName,
+      fileId: ver.rawUrl,
+      version: ver.version,
+      apiVersion: ver.apiVersion,
+    });
   }
 
   openVerticallyCentered(file: file) {

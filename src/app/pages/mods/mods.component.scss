@@ -187,6 +187,90 @@
       }
     }
   }
+
+  .plugman-opt-box {
+    display: inline-flex;
+    align-items: center;
+    background: #0f1117;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 3px 14px 3px 6px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+
+    &:hover {
+      border-color: rgba(38, 166, 154, 0.5);
+      background: rgba(38, 166, 154, 0.06);
+    }
+
+    ::ng-deep .mdc-form-field {
+      color: #e0e6ed;
+    }
+
+    .plugman-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #cfd8dc;
+      white-space: nowrap;
+
+      .plugman-icon {
+        font-size: 17px;
+        width: 17px;
+        height: 17px;
+        color: #4db6ac;
+      }
+    }
+  }
+}
+
+.category-filter-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -12px 0 24px;
+
+  .category-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #16181f;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #90a4ae;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    .pill-count {
+      background: rgba(255, 255, 255, 0.08);
+      color: #b0bec5;
+      border-radius: 10px;
+      padding: 1px 7px;
+      font-size: 0.72rem;
+    }
+
+    &:hover {
+      border-color: rgba(77, 182, 172, 0.45);
+      color: #ffffff;
+    }
+
+    &.active {
+      background: rgba(38, 166, 154, 0.18);
+      border-color: rgba(77, 182, 172, 0.55);
+      color: #80cbc4;
+
+      .pill-count {
+        background: rgba(77, 182, 172, 0.25);
+        color: #b2dfdb;
+      }
+    }
+  }
 }
 
 .loading-state {
@@ -314,11 +398,30 @@
     color: #7986cb;
     flex-shrink: 0;
 
+    &.plugman-icon-wrap {
+      background: rgba(38, 166, 154, 0.14);
+      border-color: rgba(77, 182, 172, 0.32);
+      color: #4db6ac;
+    }
+
     mat-icon {
       font-size: 20px;
       width: 20px;
       height: 20px;
     }
+  }
+
+  .source-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(38, 166, 154, 0.16);
+    border: 1px solid rgba(77, 182, 172, 0.35);
+    color: #80cbc4;
+    flex-shrink: 0;
   }
 
   .mod-header-info {
@@ -370,6 +473,7 @@
 
   .mod-chips {
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
 
     .chip {
@@ -382,6 +486,16 @@
       &.chip-attach {
         background: rgba(63, 81, 181, 0.12);
         color: #9fa8da;
+      }
+
+      &.chip-category {
+        background: rgba(38, 166, 154, 0.14);
+        color: #80cbc4;
+      }
+
+      &.chip-version {
+        background: rgba(255, 193, 7, 0.12);
+        color: #ffd54f;
       }
     }
   }

@@ -6,7 +6,10 @@
       </div>
       <div>
         <h2 class="dialog-title" mat-dialog-title>{{ file.fileName }}</h2>
-        <span class="dialog-subtitle">Choose how to install or download this script</span>
+        <span class="dialog-subtitle">
+          <ng-container *ngIf="file.version">v{{ file.version }}<ng-container *ngIf="file.apiVersion"> (API {{ file.apiVersion }})</ng-container> · </ng-container>
+          Choose how to install or download this script
+        </span>
       </div>
     </div>
     <button mat-icon-button mat-dialog-close class="dialog-close-btn" title="Close">

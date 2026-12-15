@@ -21,7 +21,7 @@
       </div>
     </div>
 
-    <!-- Search Bar & Workspace Action -->
+    <!-- Search Bar, Plugman Source Opt-in & Workspace Action -->
     <div class="search-bar-wrapper">
       <div class="search-input-box">
         <mat-icon class="search-icon">search</mat-icon>
@@ -32,10 +32,43 @@
         </button>
       </div>
 
+      <div class="plugman-opt-box"
+        title="Include plugins from bombsquad-community/plugin-manager GitHub repository (Maps, Minigames, Utilities)">
+        <mat-checkbox [ngModel]="includePlugman" (ngModelChange)="onPlugmanToggle($event)" color="primary">
+          <span class="plugman-checkbox-label">
+            <mat-icon class="plugman-icon">hub</mat-icon>
+            <span>Include Plugman</span>
+          </span>
+        </mat-checkbox>
+      </div>
+
       <a routerLink="/workspaces" class="btn-manage-workspaces" title="Open Workspace Manager">
         <mat-icon>folder_shared</mat-icon>
         <span>Manage Workspaces</span>
       </a>
+    </div>
+
+    <!-- Plugman Category Filter Bar (shown when Plugman is enabled) -->
+    <div class="category-filter-bar" *ngIf="includePlugman">
+      <button type="button" class="category-pill" [class.active]="selectedCategory === 'all'"
+        (click)="selectCategory('all')">
+        <span>All Sources</span>
+      </button>
+      <button type="button" class="category-pill" [class.active]="selectedCategory === 'utilities'"
+        (click)="selectCategory('utilities')">
+        <span>Utilities</span>
+        <span class="pill-count">{{ categoryCounts.utilities }}</span>
+      </button>
+      <button type="button" class="category-pill" [class.active]="selectedCategory === 'minigames'"
+        (click)="selectCategory('minigames')">
+        <span>Minigames</span>
+        <span class="pill-count">{{ categoryCounts.minigames }}</span>
+      </button>
+      <button type="button" class="category-pill" [class.active]="selectedCategory === 'maps'"
+        (click)="selectCategory('maps')">
+        <span>Maps</span>
+        <span class="pill-count">{{ categoryCounts.maps }}</span>
+      </button>
     </div>
 
     <!-- Top Featured Ad Banner for High Impressions & Clicks -->
@@ -67,12 +100,12 @@
 
       <!-- Mods Grid -->
       <div class="mods-grid" *ngIf="!isLoading && mods && mods.length > 0">
-        <ng-container *ngFor="let mod of mods; let i = index">
+        <ng-container *ngFor="let mod of mods; let i = index; trackBy: trackByModId">
           <!-- Mod Card -->
-          <div class="mod-card" (click)="openModPage(mod)">
+          <div class="mod-card" [class.plugman-card]="mod.source === 'plugman'" (click)="openModPage(mod)">
             <div class="mod-card-header">
-              <div class="mod-icon-wrapper">
-                <mat-icon>code</mat-icon>
+              <div class="mod-icon-wrapper" [class.plugman-icon-wrap]="mod.source === 'plugman'">
+                <mat-icon>{{ mod.source === 'plugman' ? 'extension' : 'code' }}</mat-icon>
               </div>
               <div class="mod-header-info">
                 <h3 class="mod-title" [title]="mod.title">{{ mod.title }}</h3>
@@ -80,6 +113,7 @@
                   <span class="meta-author">by {{ mod.uploaderUsername }}</span>
                 </div>
               </div>
+              <span class="source-badge" *ngIf="mod.source === 'plugman'">Plugman</span>
             </div>
 
             <div class="mod-card-body">
@@ -90,8 +124,16 @@
 
             <div class="mod-card-footer">
               <div class="mod-chips">
-                <span class="chip chip-date" *ngIf="mod.uploadedOn">{{ mod.uploadedOn }}</span>
-                <span class="chip chip-attach" *ngIf="mod.attachments?.length">
+                <span class="chip chip-date" *ngIf="mod.displayDate || mod.uploadedOn">
+                  {{ mod.displayDate || mod.uploadedOn }}
+                </span>
+                <span class="chip chip-category" *ngIf="mod.category">
+                  {{ mod.category }}
+                </span>
+                <span class="chip chip-version" *ngIf="mod.latestVersion">
+                  v{{ mod.latestVersion }}
+                </span>
+                <span class="chip chip-attach" *ngIf="mod.source !== 'plugman' && mod.attachments?.length">
                   {{ mod.attachments.length }} {{ mod.attachments.length === 1 ? 'file' : 'files' }}
                 </span>
               </div>
