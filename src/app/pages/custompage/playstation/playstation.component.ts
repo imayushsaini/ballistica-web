@@ -43,13 +43,13 @@ export class PlayStationComponent implements OnInit, OnDestroy {
       name: 'libScePigletv2VSH.sprx',
       description: 'PlayStation GLES 2.0 / Piglet graphics runtime library required for hardware rendering.',
       source: 'Firmware 4.74 Devkit',
-      destination: '/data/self/common/lib/libScePigletv2VSH.sprx',
+      destination: '/data/self/system/common/lib/libScePigletv2VSH.sprx',
     },
     {
       name: 'libSceShaccVSH.sprx',
       description: 'PlayStation Shader Compiler runtime required to compile and link shader pipelines.',
       source: 'Firmware 4.74 Devkit',
-      destination: '/data/self/common/lib/libSceShaccVSH.sprx',
+      destination: '/data/self/system/common/lib/libSceShaccVSH.sprx',
     },
   ];
 
